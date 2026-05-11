@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cart - Online Book Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+            <h2>🛒 Your Cart</h2>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="books.html">Books</a>
+
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+    </nav>
+
+    <!-- Cart Section -->
+    <section class="books-page">
+
+        <h1>Cart Items</h1>
+
+        <!-- Cart Container -->
+        <div id="cartContainer"
+             class="book-container">
+
+        </div>
+
+        <!-- Total Price -->
+        <h2 id="totalPrice"></h2>
+
+        <!-- Place Order Button -->
+        <button onclick="placeOrder()">
+
+            Place Order
+
+        </button>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+
+        // GET CART FROM LOCAL STORAGE
+        let cart =
+            JSON.parse(
+                localStorage.getItem("cart")
+            ) || [];
+
+        let container =
+            document.getElementById("cartContainer");
+
+        let total = 0;
+
+        // DISPLAY CART ITEMS
+        cart.forEach((item, index) => {
+
+            total += item.price;
+
+            container.innerHTML += `
+
+                <div class="book-card">
+
+                    <h3>${item.name}</h3>
+
+                    <p class="price">
+                        ₹${item.price}
+                    </p>
+
+                    <button
+                        onclick="removeItem(${index})">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            `;
+        });
+
+        // SHOW TOTAL PRICE
+        document.getElementById("totalPrice")
+            .innerHTML =
+            "Total Price: ₹" + total;
+
+        // REMOVE ITEM
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            location.reload();
+        }
+
+        // PLACE ORDER
+        function placeOrder() {
+
+            if(cart.length === 0) {
+
+                alert("Your cart is empty!");
+
+                return;
+            }
+
+            alert("Order Placed Successfully! 🎉");
+
+            // CLEAR CART
+            localStorage.removeItem("cart");
+
+            // REFRESH PAGE
+            location.reload();
+        }
+
+    </script>
+
+</body>
+
+</html>

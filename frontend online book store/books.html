@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Books - Online Book Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+            <h2>📚 Online Book Store</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="cart.html">Cart</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+    </nav>
+
+    <!-- Books Section -->
+    <section class="books-page">
+
+        <h1>Available Books</h1>
+
+        <!-- Dynamic Book Container -->
+        <div class="book-container"
+             id="bookContainer">
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Online Book Store |
+            All Rights Reserved
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // FETCH BOOKS FROM BACKEND
+        fetch("http://localhost:8080/books")
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                let container =
+                    document.getElementById("bookContainer");
+
+                data.forEach(book => {
+
+                    container.innerHTML += `
+
+                        <div class="book-card">
+
+                            <h3>${book.book_name}</h3>
+
+                            <p>
+                                <strong>Author:</strong>
+                                ${book.book_author}
+                            </p>
+
+                            <p class="price">
+                                ₹${book.book_price}
+                            </p>
+
+                            <p>
+                                <strong>Stock:</strong>
+                                ${book.book_stock}
+                            </p>
+
+                            <button
+                                onclick="addToCart(
+                                    '${book.book_name}',
+                                    ${book.book_price}
+                                )">
+
+                                Add To Cart
+
+                            </button>
+
+                            <button
+                                onclick="deleteBook(${book.book_id})">
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    `;
+                });
+
+            })
+
+            .catch(error => {
+
+                console.log(
+                    "Error fetching books:",
+                    error
+                );
+
+            });
+
+        // ADD TO CART
+        function addToCart(bookName, bookPrice) {
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem("cart")
+                ) || [];
+
+            cart.push({
+
+                name: bookName,
+                price: bookPrice
+
+            });
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            alert(bookName + " added to cart!");
+        }
+
+        // DELETE BOOK
+        function deleteBook(bookId) {
+
+            fetch(
+                `http://localhost:8080/deleteBook/${bookId}`,
+                {
+                    method: "DELETE"
+                }
+            )
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                alert(data);
+
+                location.reload();
+
+            })
+
+            .catch(error => {
+
+                console.log(error);
+
+                alert("Failed To Delete Book");
+
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>

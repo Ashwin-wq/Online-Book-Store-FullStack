@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Online Book Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+
+        <div class="logo">
+            <h2>📚 Online Book Store</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+    </nav>
+
+    <!-- Register Form -->
+    <section class="form-section">
+
+        <div class="form-container">
+
+            <h1>Create Account</h1>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+                <input type="text" id="name" required>
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+                <label>Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                let user = {
+
+                    userName:
+                        document.getElementById("name").value,
+
+                    userEmail:
+                        document.getElementById("email").value,
+
+                    userPassword:
+                        document.getElementById("password").value
+                };
+
+                fetch("http://localhost:8080/register", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(user)
+
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    alert("Registration Successful!");
+
+                    document.getElementById("registerForm").reset();
+
+                })
+
+                .catch(error => {
+
+                    console.log(error);
+
+                    alert("Registration Failed!");
+
+                });
+
+            });
+
+    </script>
+
+</body>
+
+</html>

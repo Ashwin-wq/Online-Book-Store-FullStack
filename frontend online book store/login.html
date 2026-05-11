@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Online Book Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+
+        <div class="logo">
+            <h2>📚 Online Book Store</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+    </nav>
+
+    <!-- Login Form -->
+    <section class="form-section">
+
+        <div class="form-container">
+
+            <h1>User Login</h1>
+
+            <form id="loginForm">
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+                <label>Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                let user = {
+
+                    userEmail:
+                        document.getElementById("email").value,
+
+                    userPassword:
+                        document.getElementById("password").value
+                };
+
+                fetch("http://localhost:8080/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(user)
+
+                })
+
+                .then(response => response.text())
+
+                .then(data => {
+
+                    alert(data);
+
+                    if(data === "Login Successful") {
+
+                        window.location.href = "books.html";
+                    }
+
+                })
+
+                .catch(error => {
+
+                    console.log(error);
+
+                    alert("Login Failed");
+
+                });
+
+            });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+            <h2>📚 Admin Panel</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+        </div>
+
+    </nav>
+
+    <!-- Add Book Form -->
+    <section class="form-section">
+
+        <div class="form-container">
+
+            <h1>Add New Book</h1>
+
+            <form id="bookForm">
+
+                <label>Book Name</label>
+                <input type="text"
+                       id="bookName"
+                       required>
+
+                <label>Author</label>
+                <input type="text"
+                       id="bookAuthor"
+                       required>
+
+                <label>Price</label>
+                <input type="number"
+                       id="bookPrice"
+                       required>
+
+                <label>Stock</label>
+                <input type="number"
+                       id="bookStock"
+                       required>
+
+                <button type="submit">
+                    Add Book
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+
+        document.getElementById("bookForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                let book = {
+
+                    book_name:
+                        document.getElementById("bookName").value,
+
+                    book_author:
+                        document.getElementById("bookAuthor").value,
+
+                    book_price:
+                        document.getElementById("bookPrice").value,
+
+                    book_stock:
+                        document.getElementById("bookStock").value
+                };
+
+                fetch("http://localhost:8080/addBook", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(book)
+
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    alert("Book Added Successfully!");
+
+                    document.getElementById("bookForm").reset();
+
+                })
+
+                .catch(error => {
+
+                    console.log(error);
+
+                    alert("Failed To Add Book!");
+
+                });
+
+            });
+
+    </script>
+
+</body>
+
+</html>
